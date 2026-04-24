@@ -17,7 +17,7 @@
     };
   };
 
-  outputs = {...} @ inputs:
+  outputs = {nixpkgs, ...} @ inputs:
   let
     lib = nixpkgs.lib;
     pkgs = nixpkgs.legacyPackages.aarch64-linux;
@@ -44,6 +44,7 @@
         -o $out
     '';
 
-    nixosModules.default = (pkgs.callPackage ./modules/sdm845-oneplus-enchilada.nix { inherit inputs; });
+    nixosModules.default = (import ./modules);
+
   };
 }

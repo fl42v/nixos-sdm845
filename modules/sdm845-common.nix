@@ -2,24 +2,10 @@
   config,
   pkgs,
   lib,
-  options,
   ...
 }: let
   cfg = config.hardware.sdm845;
 in {
-  imports = [ 
-    (pkgs.callPackage ../pkgs/overlay.nix {inherit inputs;})
-  ];
-
-  options = {
-    hardware.sdm845 = lib.mkOption {
-      type = lib.types.submodule {
-        options = {
-          enable = lib.mkEnableOption "?enable general sdm845-related stuff";
-        };
-      };
-    };
-  };
 
   config = lib.mkIf cfg.enable {
 

@@ -1,17 +1,7 @@
 {config, lib, pkgs, ...}:
 let
-  cfg = config.sdm845.q6voiced;
+  cfg = config.hardware.sdm845.q6voiced;
 in {
-  options.sdm845.q6voiced = {
-    enable = lib.mkEnableOption "?enable q6voiced";
-    card = lib.mkOption {
-      type = lib.types.int;
-    };
-    device = lib.mkOption {
-      type = lib.types.int;
-    };
-
-  };
   config = lib.mkIf cfg.enable {
     systemd.services.q6voiced = {
       description="Phone voice daemon activation";

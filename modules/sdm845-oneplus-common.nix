@@ -1,7 +1,7 @@
 {
   lib,
   pkgs,
-  inputs,
+  config,
   ...
 }: let
   cfg = config.hardware.sdm845.oneplus;
@@ -33,18 +33,6 @@
     ln -s ../oneplus6 $out/lib/firmware/qca/OnePlus/enchilada
   '';
 in {
-  imports = [ (pkgs.callPackage ./sdm845-common.nix {inherit inputs;}) ];
-
-  options = {
-    hardware.sdm845.oneplus = lib.mkOption {
-      type = lib.types.submodule {
-        options = {
-          enable = lib.mkEnableOption "?enable oneplus sdm845 phones";
-        };
-      };
-    };
-  };
-
   config = lib.mkIf cfg.enable {
     hardware.sdm845.enable = true;
 

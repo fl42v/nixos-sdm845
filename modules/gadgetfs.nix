@@ -2,18 +2,9 @@
   inputs
 }:
 let
-  cfg = config.hardware.enchilada.gadgetfs;
+  cfg = config.hardware.sdm845.gadgetfs;
 in
 {
-  options = with lib; {
-    hardware.enchilada.gadgetfs = lib.mkOption {
-      type = types.submodule {
-        options = {
-          enable = lib.mkEnableOption "?configure gadgetfs";
-        };
-      }; 
-    };
-  };
 
   imports = [ (inputs.nixos-gadgetfs + "/usb-gadget.nix") ];
 
