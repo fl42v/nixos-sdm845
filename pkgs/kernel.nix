@@ -1,10 +1,17 @@
 {
   lib,
   buildLinux,
+  fetchFromGitLab,
   ...
 }@args:
 let
-  src = args.src;
+  src = fetchFromGitLab {
+    owner = "sdm845-mainline";
+    repo = "linux";
+    tag = "sdm845-6.18.2-r0";
+    hash = "sha256-soYYU4xY18igqLw/FFv2QJmcV7bgiNDc8GwjKIBVSIc=";
+  };
+
   kernelVersion = rec {
     # Fully constructed string, example: "5.10.0-rc5".
     string = "${
@@ -69,7 +76,6 @@ in
   // (args.argsOverride or { })
 )).overrideAttrs
   (old: {
-#    patches = old.patches ++ (lib.filesystem.listFilesRecursive "${args.src}/debian/patches/sdm845");
     postUnpack = ''
       cp ${./arch-arm64-boot-dts-sdm845-Makefile} source/arch/arm64/boot/dts/qcom/Makefile
     '';

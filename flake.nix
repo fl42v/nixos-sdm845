@@ -6,15 +6,7 @@
       url = "github:nix-community/nixos-generators";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nixos-gadgetfs = {
-      url = "github:sorki/nixos-gadgetfs-proto";
-      flake = false;
-    };
 
-    linux-sdm845 = {
-      url = "https://gitlab.com/sdm845-mainline/linux/-/archive/sdm845/6.18-dev/linux-sdm845-6.18-dev.tar.gz";
-      flake = false;
-    };
   };
 
   outputs = {nixpkgs, ...} @ inputs:
@@ -45,6 +37,5 @@
     '';
 
     nixosModules.default = (import ./modules);
-
   };
 }

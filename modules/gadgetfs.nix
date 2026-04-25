@@ -6,7 +6,7 @@ let
 in
 {
 
-  imports = [ (inputs.nixos-gadgetfs + "/usb-gadget.nix") ];
+  imports = [ ./usb-gadget.nix ];
 
   config = lib.mkIf cfg.enable {
     hardware.usb-gadget = {
