@@ -1,18 +1,5 @@
 {
   "nodes": {
-    "linux-sdm845": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1767656013,
-        "narHash": "sha256-cENd63lZjsQMNNXXwldz4iWqtEcgycc9doS0ZE0baaY=",
-        "type": "tarball",
-        "url": "https://gitlab.com/sdm845-mainline/linux/-/archive/sdm845/6.18-dev/linux-sdm845-6.18-dev.tar.gz"
-      },
-      "original": {
-        "type": "tarball",
-        "url": "https://gitlab.com/sdm845-mainline/linux/-/archive/sdm845/6.18-dev/linux-sdm845-6.18-dev.tar.gz"
-      }
-    },
     "nixlib": {
       "locked": {
         "lastModified": 1736643958,
@@ -25,22 +12,6 @@
       "original": {
         "owner": "nix-community",
         "repo": "nixpkgs.lib",
-        "type": "github"
-      }
-    },
-    "nixos-gadgetfs": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1744406659,
-        "narHash": "sha256-AH0sOO7CmtQ1w5ug7a58/HgCz8qMclXiRwG+H4K2El4=",
-        "owner": "sorki",
-        "repo": "nixos-gadgetfs-proto",
-        "rev": "ca150fb79c3bc637d6539ae9b8286b856eb97581",
-        "type": "github"
-      },
-      "original": {
-        "owner": "sorki",
-        "repo": "nixos-gadgetfs-proto",
         "type": "github"
       }
     },
@@ -83,8 +54,6 @@
     },
     "root": {
       "inputs": {
-        "linux-sdm845": "linux-sdm845",
-        "nixos-gadgetfs": "nixos-gadgetfs",
         "nixos-generators": "nixos-generators",
         "nixpkgs": "nixpkgs"
       }

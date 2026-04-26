@@ -1,5 +1,8 @@
 {
-  inputs
+  inputs,
+  config,
+  lib,
+  ...
 }:
 let
   cfg = config.hardware.sdm845.gadgetfs;

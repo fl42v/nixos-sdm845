@@ -6,6 +6,7 @@
   imports = [
     ../pkgs/overlay.nix
     ./q6voiced.nix
+    ./gadgetfs.nix
     ./sdm845-common.nix
     ./sdm845-oneplus-common.nix
     ./sdm845-oneplus-enchilada.nix
